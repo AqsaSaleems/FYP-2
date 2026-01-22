@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const AddProduct = () => {
@@ -9,6 +9,7 @@ const AddProduct = () => {
     price: "",
     rating: "",
     image: "",
+    category: "ALL", // default category
   });
 
   const handleChange = (e) => {
@@ -19,16 +20,16 @@ const AddProduct = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch("http://localhost:5000/api/products", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...product,
-          price: Number(product.price),
-          rating: Number(product.rating),
-        }),
-      });
+    // in AddProduct.js
+const res = await fetch("http://localhost:5000/api/products", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ ...product, price: Number(product.price), rating: Number(product.rating), category: product.category || "Men" })
+});
+
+
       if (!res.ok) throw new Error("Failed to add product");
+
       alert("Product added successfully!");
       navigate("/products");
     } catch (err) {
@@ -38,9 +39,9 @@ const AddProduct = () => {
   };
 
   return (
-    <div style={{ padding: "20px", maxWidth: "500px", margin: "0 auto" }}>
+    <div style={pageStyle}>
       <h2>Add Product (Admin)</h2>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} style={formStyle}>
         <input
           type="text"
           name="name"
@@ -55,6 +56,7 @@ const AddProduct = () => {
           placeholder="Price (PKR)"
           value={product.price}
           onChange={handleChange}
+          required
         />
         <input
           type="number"
@@ -72,10 +74,49 @@ const AddProduct = () => {
           value={product.image}
           onChange={handleChange}
         />
-        <button type="submit">Add Product</button>
+        {/* ✅ Category Dropdown */}
+        <select
+          name="category"
+          value={product.category}
+          onChange={handleChange}
+          required
+        >
+          <option value="ALL">ALL</option>
+          <option value="MEN">MEN</option>
+          <option value="WOMEN">WOMEN</option>
+          <option value="KIDS">KIDS</option>
+        </select>
+
+        <button type="submit" style={submitBtnStyle}>Add Product</button>
       </form>
     </div>
   );
+};
+
+/* ===== Styles ===== */
+const pageStyle = {
+  padding: "20px",
+  maxWidth: "500px",
+  margin: "50px auto",
+  backgroundColor: "#f9f9f9",
+  borderRadius: "10px",
+  boxShadow: "0px 0px 10px rgba(0,0,0,0.1)",
+};
+
+const formStyle = {
+  display: "flex",
+  flexDirection: "column",
+  gap: "15px",
+  marginTop: "15px",
+};
+
+const submitBtnStyle = {
+  padding: "10px",
+  backgroundColor: "#000",
+  color: "#fff",
+  border: "none",
+  cursor: "pointer",
+  borderRadius: "5px",
 };
 
 export default AddProduct;

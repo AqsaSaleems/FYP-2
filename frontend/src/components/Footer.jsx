@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from 'lucide-react';
+import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from "lucide-react";
 
 export function Footer() {
   return (
@@ -7,10 +7,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center font-bold">NG</div>
+              <div className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center font-bold">
+                NG
+              </div>
               <span className="font-semibold">NextGen</span>
             </div>
-            <p className="text-sm text-gray-300">Custom apparel designed your way. Quality you can trust.</p>
+            <p className="text-sm text-gray-300">
+              Custom apparel designed your way. Quality you can trust.
+            </p>
           </div>
 
           <div>
@@ -36,18 +40,31 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Contact</h4>
             <div className="space-y-3 text-sm text-gray-300">
-              <div className="flex items-center gap-2"><Mail size={16} /> hello@nextgen.com</div>
-              <div className="flex items-center gap-2"><Phone size={16} /> +92 300 1234567</div>
-              <div className="flex items-center gap-2"><MapPin size={16} /> Karachi, Pakistan</div>
+              <div className="flex items-center gap-2">
+                <Mail size={16} /> hello@nextgen.com
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone size={16} /> +92 300 1234567
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin size={16} /> Karachi, Pakistan
+              </div>
             </div>
           </div>
         </div>
 
         <div className="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-gray-400">© 2025 NextGen Custom Apparel. All rights reserved.</p>
-          <div className="flex gap-4 mt-4 md:mt-0"><Facebook /><Instagram /><Twitter /></div>
+          <p className="text-sm text-gray-400">
+            © 2025 NextGen Custom Apparel. All rights reserved.
+          </p>
+          <div className="flex gap-4 mt-4 md:mt-0">
+            <Facebook />
+            <Instagram />
+            <Twitter />
+          </div>
         </div>
       </div>
     </footer>
   );
 }
+export default Footer;

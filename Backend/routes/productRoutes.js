@@ -1,6 +1,6 @@
 import express from "express";
 import Product from "../models/Product.js";
-
+const auth = require("../middleware/auth");
 const router = express.Router();
 
 // GET all products
